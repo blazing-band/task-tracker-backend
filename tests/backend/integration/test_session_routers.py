@@ -46,6 +46,13 @@ class TestSessionRouters:
         assert response.status_code == status.HTTP_200_OK, f"Expected 200, got {response.status_code}: {response.text}"
 
     @pytest.mark.asyncio
+    async def test_logout_without_token(self, app_client: AsyncClient) -> None:
+        response = await app_client.delete("/api/session")
+        assert response.status_code == status.HTTP_404_NOT_FOUND, (
+            f"Expected 404, got {response.status_code}: {response.text}"
+        )
+
+    @pytest.mark.asyncio
     async def test_refresh(self, authorized_app_client: AsyncClient) -> None:
         response = await authorized_app_client.get("/api/session/refresh")
         assert response.status_code == status.HTTP_201_CREATED, (
@@ -53,6 +60,13 @@ class TestSessionRouters:
         )
         assert "access_token" in response.cookies, "access_token cookie not found"
         assert "refresh_token" in response.cookies, "refresh_token cookie not found"
+
+    @pytest.mark.asyncio
+    async def test_refresh_without_token(self, app_client: AsyncClient) -> None:
+        response = await app_client.get("/api/session/refresh")
+        assert response.status_code == status.HTTP_404_NOT_FOUND, (
+            f"Expected 404, got {response.status_code}: {response.text}"
+        )
 
     @pytest.mark.asyncio
     async def test_refresh_twice(self, authorized_app_client: AsyncClient) -> None:
