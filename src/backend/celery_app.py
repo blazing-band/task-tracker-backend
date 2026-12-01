@@ -2,6 +2,7 @@ from datetime import timedelta
 from enum import StrEnum
 
 from celery import Celery
+from celery.schedules import crontab
 from kombu import Exchange, Queue
 
 from backend.settings import Settings
@@ -68,7 +69,7 @@ def create_celery(settings: Settings) -> Celery:
         "send-user-created-email": {"task": CeleryTaskName.OUTBOX_RELAY, "schedule": timedelta(seconds=2)},
         "send-user-tasks-statistics-every-midnight": {
             "task": CeleryTaskName.SEND_USER_TASKS_STATISTICS,
-            "schedule": timedelta(seconds=30),
+            "schedule": crontab(hour=0, minute=0) ,
         },
     }
 
