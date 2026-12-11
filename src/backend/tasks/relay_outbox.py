@@ -39,4 +39,4 @@ def relay_outbox(
         handler(outbox.payload)
 
         outbox_repository.change_status(outbox.id, EventStatus.SENT)
-        outbox_repository.session.commit()
+    outbox_repository.session.commit()
