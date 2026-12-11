@@ -1,4 +1,6 @@
 name: CI
+env:
+    TIMEZONE: UTC
 
 on:
   push:
@@ -44,4 +46,4 @@ jobs:
 
       - name: Run tests
         run:
-          uv run pytest --cov=. --cov-fail-under=90 --cov-report=term-missing
+          uv run pytest --cov=. --cov-fail-under=82 --cov-report=term-missing

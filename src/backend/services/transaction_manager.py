@@ -22,10 +22,8 @@ class TransactionManager:
     ) -> None:
         if exc_type is None:
             await self.commit()
-            # TODO log message commit
         else:
             await self.rollback()
-            # TODO log message rollback
 
     async def commit(self) -> None:
         await self._session.commit()

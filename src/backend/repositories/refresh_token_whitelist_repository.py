@@ -30,11 +30,3 @@ class RefreshTokenWhitelistRepository:
         :return:
         """
         await self.redis.delete(f"refresh:{refresh_jti}")
-
-    async def is_contains(self, refresh_jti: str) -> bool:
-        """
-        Check is token in whitelist
-        :return:
-        """
-        result: int = await self.redis.exists(f"refresh:{refresh_jti}")
-        return result == 1
