@@ -9,6 +9,7 @@ import pytest_asyncio
 from alembic.config import Config
 from dotenv import load_dotenv
 from httpx import ASGITransport, AsyncClient
+from testcontainers.community.kafka import KafkaContainer
 from testcontainers.community.postgres import PostgresContainer
 from testcontainers.community.rabbitmq import RabbitMqContainer
 from testcontainers.community.redis import RedisContainer
@@ -43,8 +44,16 @@ def rabbitmq() -> Iterator[RabbitMqContainer]:
         yield rabbitmq
 
 
+@pytest.fixture(scope="session")
+def kafka() -> Iterator[KafkaContainer]:
+    with KafkaContainer() as kafka:
+        yield kafka
+
+
 @pytest.fixture(scope="session", autouse=True)
-def setup(postgres: PostgresContainer, redis: RedisContainer, rabbitmq: RabbitMqContainer) -> None:
+def setup(
+    postgres: PostgresContainer, redis: RedisContainer, rabbitmq: RabbitMqContainer, kafka: KafkaContainer
+) -> None:
     os.environ["DB_DRIVER"] = "postgresql+psycopg"
     os.environ["DB_NAME"] = postgres.dbname
     os.environ["DB_USER"] = postgres.username
@@ -68,6 +77,8 @@ def setup(postgres: PostgresContainer, redis: RedisContainer, rabbitmq: RabbitMq
     os.environ["SMTP_LOGIN"] = "test@example.com"
     os.environ["SMTP_PASSWORD"] = "test"
     os.environ["SMTP_SECURITY"] = "ssl"
+
+    os.environ["KAFKA_BOOTSTRAP_SERVERS"] = kafka.get_bootstrap_server()
 
     os.environ["JWT_ALGORITHM"] = "HS256"
     os.environ["JWT_SECRET"] = "okS7XXCoWD8bDgNkmvbgB6pXgIPIrO0dJygE6MvcLH0"
