@@ -1,4 +1,6 @@
 name: CI
+env:
+    TIMEZONE: UTC
 
 on:
   push:
