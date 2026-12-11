@@ -1,6 +1,7 @@
 from backend.services import PasswordHasher
 
-def test_hash_password():
+
+def test_hash_password() -> None:
     hasher = PasswordHasher()
     password = "test"
 
