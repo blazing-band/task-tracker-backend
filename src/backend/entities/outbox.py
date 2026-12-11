@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from enum import StrEnum
 from typing import Any
-from uuid import UUID, uuid4
+from uuid import UUID, uuid7
 
 
 class EventType(StrEnum):
@@ -21,4 +21,4 @@ class Outbox:
     payload: dict[str, Any]
     status: EventStatus = field(default=EventStatus.NEW)
     created_at: datetime = field(default_factory=datetime.now)
-    id: UUID = field(default_factory=uuid4)
+    id: UUID = field(default_factory=uuid7)
