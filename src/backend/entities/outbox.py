@@ -13,6 +13,7 @@ class EventType(StrEnum):
 class EventStatus(StrEnum):
     NEW = "NEW"
     SENT = "SENT"
+    FAILED = "FAILED"
 
 
 @dataclass()

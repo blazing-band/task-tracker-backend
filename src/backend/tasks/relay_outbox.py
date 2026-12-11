@@ -34,9 +34,16 @@ def relay_outbox(
         handler = event_mapper.get(outbox.event_type)
         if handler is None:
             logger.warning("No handler for event type %s (outbox id=%s)", outbox.event_type, outbox.id)
+            outbox_repository.change_status(outbox.id, EventStatus.FAILED)
             continue
 
-        handler(outbox.payload)
+        try:
+            handler(outbox.payload)
+        except Exception:
+            logger.exception(
+                "Failed to handle event type %s (outbox id=%s)", outbox.event_type, outbox.id)
+            outbox_repository.change_status(outbox.id, EventStatus.FAILED)
+            continue
 
         outbox_repository.change_status(outbox.id, EventStatus.SENT)
     outbox_repository.session.commit()
