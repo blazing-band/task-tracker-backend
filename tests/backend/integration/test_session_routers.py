@@ -14,7 +14,6 @@ def get_refresh_token(client: AsyncClient) -> str:
     return next(cookie.value for cookie in client.cookies.jar if cookie.name == "refresh_token" and cookie.value)
 
 
-
 class TestSessionRouters:
     @pytest.mark.asyncio
     async def test_login(self, authorized_app_client: AsyncClient, user_credentials: UserCredentials) -> None:

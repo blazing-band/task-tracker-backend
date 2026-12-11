@@ -40,8 +40,7 @@ def relay_outbox(
         try:
             handler(outbox.payload)
         except Exception:
-            logger.exception(
-                "Failed to handle event type %s (outbox id=%s)", outbox.event_type, outbox.id)
+            logger.exception("Failed to handle event type %s (outbox id=%s)", outbox.event_type, outbox.id)
             outbox_repository.change_status(outbox.id, EventStatus.FAILED)
             continue
 
