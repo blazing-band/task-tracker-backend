@@ -1,8 +1,8 @@
 """add outbox table
 
-Revision ID: 33281e45b22b
+Revision ID: 9c0793174e0f
 Revises: 22a439bb410b
-Create Date: 2026-11-23 15:11:12.116636
+Create Date: 2026-12-20 09:24:10.310168
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '33281e45b22b'
+revision: str = '9c0793174e0f'
 down_revision: Union[str, Sequence[str], None] = '22a439bb410b'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -25,7 +25,7 @@ def upgrade() -> None:
     sa.Column('id', sa.UUID(), nullable=False),
     sa.Column('event_type', sa.Enum('USER_CREATED', 'DAILY_REPORT_CREATED', name='eventtype', native_enum=False, create_constraint=True), nullable=False),
     sa.Column('payload', sa.JSON(), nullable=False),
-    sa.Column('status', sa.Enum('NEW', 'SENT', name='eventstatus', native_enum=False, create_constraint=True), server_default='NEW', nullable=True),
+    sa.Column('status', sa.Enum('NEW', 'SENT', 'FAILED', name='eventstatus', native_enum=False, create_constraint=True), server_default='NEW', nullable=True),
     sa.Column('created_at', sa.DateTime(), server_default=sa.text('now()'), nullable=True),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_outbox'))
     )
