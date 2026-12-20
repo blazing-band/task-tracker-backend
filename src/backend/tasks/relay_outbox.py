@@ -9,13 +9,13 @@ from dishka.integrations.celery import inject
 from backend.celery_app import CeleryTaskName
 from backend.entities import EventStatus, EventType
 from backend.repositories import SyncOutboxRepository
-from backend.tasks import send_user_registered_email
+from backend.tasks.send_user_registered_email import send_user_registered_email
 
 logger = logging.getLogger(__name__)
 
 
 def _send_user_created_email(payload: dict[str, Any]) -> None:
-    send_user_registered_email.delay(**payload)  # type: ignore[attr-defined]
+    send_user_registered_email.delay(**payload)
 
 
 event_mapper: dict[EventType, Callable[[dict[str, Any]], None]] = {EventType.USER_CREATED: _send_user_created_email}
